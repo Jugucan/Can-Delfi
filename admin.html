@@ -269,7 +269,62 @@
   let activities = [];
   let editingId = null;
   let messageTimer = null;
+    let refreshTimer = null;
+  let isRefreshing = false;
 
+  function updateRefreshStatus(message) {
+    $("refresh-status").textContent = message;
+  }
+
+  async function refreshDashboard(showFeedback = true) {
+    if (!adminPassword || isRefreshing) return;
+
+    isRefreshing = true;
+    const button = $("refresh-button");
+    button.disabled = true;
+
+    if (showFeedback) {
+      updateRefreshStatus("Actualitzant resultats...");
+    }
+
+    try {
+      await refreshData();
+
+      const now = new Date();
+      const time = now.toLocaleTimeString("ca-ES", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      updateRefreshStatus("Actualitzat a les " + time);
+    } catch (error) {
+      updateRefreshStatus("No s'ha pogut actualitzar. Es tornarà a provar.");
+      console.error("Error en actualitzar el panell:", error);
+    } finally {
+      isRefreshing = false;
+      button.disabled = false;
+    }
+  }
+
+  function startAutoRefresh() {
+    stopAutoRefresh();
+    refreshTimer = setInterval(() => {
+      refreshDashboard(false);
+    }, 30000);
+  }
+
+  function stopAutoRefresh() {
+    if (refreshTimer) {
+      clearInterval(refreshTimer);
+      refreshTimer = null;
+    }
+  }
+
+    $("refresh-button").addEventListener("click", () => {
+    refreshDashboard(true);
+  });
+  
   togglePassword.addEventListener("click", () => {
     const visible = passwordInput.type === "password";
     passwordInput.type = visible ? "text" : "password";
@@ -395,6 +450,8 @@
       renderManagementList();
       passwordInput.value = "";
       showSection(dashboardSection);
+      await refreshDashboard(true);
+      startAutoRefresh();
     } catch (error) {
       adminPassword = "";
       passwordInput.value = "";
@@ -559,14 +616,16 @@
     });
   }
 
-  async function refreshData() {
+    async function refreshData() {
     const results = await adminRequest(adminPassword,"adminResults");
     const activityData = await adminRequest(adminPassword,"adminActivities");
     renderDashboard(results);
     activities = activityData.activities || [];
-    renderManagementList();
-  }
 
+    if (editingId === null) {
+      renderManagementList();
+    }
+  }
   $("add-activity-form").addEventListener("submit",async event => {
     event.preventDefault();
     const input = $("new-activity-name");
@@ -675,6 +734,7 @@
   }
 
   $("logout-button").addEventListener("click",() => {
+    stopAutoRefresh();
     adminPassword = "";
     activities = [];
     editingId = null;
