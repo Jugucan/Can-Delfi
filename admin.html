@@ -177,7 +177,13 @@
         <h2>Resum de l'enquesta</h2>
         <p>Resultats actualitzats en el moment de la consulta</p>
       </div>
-      <button id="logout-button" class="logout-button" type="button">Tancar sessió</button>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+        <div style="text-align:right">
+          <div id="refresh-status" style="font-size:11px;color:var(--muted)">Esperant actualització...</div>
+          <button id="refresh-button" class="secondary-button" type="button" style="margin-top:6px">↻ Actualitzar ara</button>
+        </div>
+        <button id="logout-button" class="logout-button" type="button">Tancar sessió</button>
+      </div>
     </div>
 
     <div class="metrics">
