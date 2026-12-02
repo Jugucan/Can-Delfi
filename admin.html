@@ -16,14 +16,14 @@
       --red: #d92332;
       --red-dark: #b91c2a;
       --green: #23845b;
+      --green-bg: #e1f1e9;
+      --inactive-bg: #e2e4e9;
       --shadow-light: #ffffff;
       --shadow-dark: #c9cbd2;
       --radius: 22px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -35,8 +35,11 @@
         "Segoe UI", sans-serif;
     }
 
-    button, input {
-      font: inherit;
+    button, input { font: inherit; }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid #e8a0a6;
+      outline-offset: 3px;
     }
 
     .container {
@@ -69,8 +72,7 @@
       color: white;
       font-size: 19px;
       font-weight: 900;
-      box-shadow: 5px 5px 10px #c5c7ce,
-                  -5px -5px 10px #fff;
+      box-shadow: 5px 5px 10px #c5c7ce, -5px -5px 10px #fff;
     }
 
     .brand-name {
@@ -96,9 +98,7 @@
       text-transform: uppercase;
     }
 
-    .intro {
-      margin-bottom: 28px;
-    }
+    .intro { margin-bottom: 28px; }
 
     .eyebrow {
       margin-bottom: 9px;
@@ -166,9 +166,9 @@
       width: 100%;
     }
 
-    .password-input {
+    .password-input, .text-input {
       width: 100%;
-      padding: 15px 50px 15px 16px;
+      padding: 15px 16px;
       border: 0;
       outline: none;
       border-radius: 13px;
@@ -178,9 +178,8 @@
                   inset -5px -5px 9px var(--shadow-light);
     }
 
-    .password-input:focus {
-      outline: 2px solid #e8a0a6;
-      outline-offset: 2px;
+    .password-input {
+      padding-right: 50px;
     }
 
     .password-toggle {
@@ -200,9 +199,7 @@
       font-size: 19px;
     }
 
-    .password-toggle:hover {
-      background: rgba(0, 0, 0, .05);
-    }
+    .password-toggle:hover { background: rgba(0,0,0,.05); }
 
     .primary-button {
       width: 100%;
@@ -214,8 +211,7 @@
       color: white;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 5px 5px 10px #c5c7ce,
-                  -5px -5px 10px #fff;
+      box-shadow: 5px 5px 10px #c5c7ce, -5px -5px 10px #fff;
       transition: transform .15s, background .15s;
     }
 
@@ -238,9 +234,7 @@
       line-height: 1.5;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .dashboard-top {
       display: flex;
@@ -261,7 +255,7 @@
       font-size: 12px;
     }
 
-    .logout-button {
+    .logout-button, .secondary-button {
       padding: 10px 14px;
       border: 0;
       border-radius: 12px;
@@ -309,13 +303,8 @@
       font-size: 11px;
     }
 
-    .metric.yes .metric-value {
-      color: var(--green);
-    }
-
-    .metric.no .metric-value {
-      color: var(--red);
-    }
+    .metric.yes .metric-value { color: var(--green); }
+    .metric.no .metric-value { color: var(--red); }
 
     .content-grid {
       display: grid;
@@ -343,9 +332,7 @@
       line-height: 1.5;
     }
 
-    .response-row {
-      margin-bottom: 21px;
-    }
+    .response-row { margin-bottom: 21px; }
 
     .response-heading {
       display: flex;
@@ -360,14 +347,15 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .bar-track {
-      height: 11px;
+    .bar-track, .activity-bar {
       overflow: hidden;
       border-radius: 20px;
       background: var(--bg);
       box-shadow: inset 3px 3px 6px var(--shadow-dark),
                   inset -3px -3px 6px var(--shadow-light);
     }
+
+    .bar-track { height: 11px; }
 
     .bar-fill {
       height: 100%;
@@ -376,13 +364,8 @@
       transition: width .5s ease;
     }
 
-    .bar-fill.yes {
-      background: var(--green);
-    }
-
-    .bar-fill.no {
-      background: var(--red);
-    }
+    .bar-fill.yes { background: var(--green); }
+    .bar-fill.no { background: var(--red); }
 
     .activity-list {
       display: grid;
@@ -404,14 +387,7 @@
       white-space: nowrap;
     }
 
-    .activity-bar {
-      height: 9px;
-      overflow: hidden;
-      border-radius: 20px;
-      background: var(--bg);
-      box-shadow: inset 3px 3px 6px var(--shadow-dark),
-                  inset -3px -3px 6px var(--shadow-light);
-    }
+    .activity-bar { height: 9px; }
 
     .activity-fill {
       height: 100%;
@@ -436,6 +412,183 @@
       text-align: center;
     }
 
+    .management-card {
+      margin-top: 20px;
+    }
+
+    .management-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .management-heading h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .management-heading p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 23px;
+      padding: 17px;
+      border-radius: 15px;
+      box-shadow: inset 4px 4px 8px var(--shadow-dark),
+                  inset -4px -4px 8px var(--shadow-light);
+    }
+
+    .add-form .text-input {
+      min-width: 0;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .add-button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--red);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .add-button:hover { background: var(--red-dark); }
+    .add-button:disabled { opacity: .6; cursor: wait; }
+
+    .management-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .manage-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 4px 4px 9px var(--shadow-dark),
+                  -4px -4px 9px var(--shadow-light);
+    }
+
+    .manage-item-main { min-width: 0; }
+
+    .manage-name {
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .manage-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status.active {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .status.inactive {
+      background: var(--inactive-bg);
+      color: var(--muted);
+    }
+
+    .manage-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .small-button {
+      padding: 8px 11px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 3px 3px 6px var(--shadow-dark),
+                  -3px -3px 6px var(--shadow-light);
+    }
+
+    .small-button:hover { color: var(--red-dark); }
+
+    .small-button.activate { color: var(--green); }
+    .small-button:disabled { opacity: .5; cursor: wait; }
+
+    .edit-area {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .edit-area .text-input {
+      min-width: 0;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .save-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      background: var(--red);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cancel-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 12px;
+      background: var(--inactive-bg);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .management-message {
+      min-height: 18px;
+      margin-top: 12px;
+      color: var(--green);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .management-message.error { color: var(--red-dark); }
+
     .footer {
       margin-top: 25px;
       color: var(--muted);
@@ -451,48 +604,32 @@
     }
 
     @media (max-width: 700px) {
-      body {
-        padding: 22px 14px 35px;
-      }
-
-      .header {
-        margin-bottom: 26px;
-      }
-
-      .private-label {
-        font-size: 9px;
-        padding: 8px 10px;
-      }
-
-      .panel {
-        padding: 21px;
-      }
-
-      .metrics {
-        grid-template-columns: 1fr;
-        gap: 13px;
-      }
-
-      .metric {
-        padding: 18px 20px;
-      }
-
-      .metric-value {
-        margin-top: 7px;
-      }
-
-      .content-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .dashboard-top {
-        align-items: flex-start;
-      }
-
+      body { padding: 22px 14px 35px; }
+      .header { margin-bottom: 26px; }
+      .private-label { font-size: 9px; padding: 8px 10px; }
+      .panel { padding: 21px; }
+      .metrics { grid-template-columns: 1fr; gap: 13px; }
+      .metric { padding: 18px 20px; }
+      .metric-value { margin-top: 7px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .dashboard-top { align-items: flex-start; }
       .activity-item {
         grid-template-columns: 105px 1fr 30px;
         gap: 9px;
       }
+      .management-heading { display: block; }
+      .manage-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .manage-actions { justify-content: flex-start; }
+    }
+
+    @media (max-width: 430px) {
+      .add-form { grid-template-columns: 1fr; }
+      .add-button { width: 100%; }
+      .edit-area { grid-template-columns: 1fr 1fr; }
+      .edit-area .text-input { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -521,7 +658,7 @@
     <section id="login-section" class="panel login-panel">
       <div class="lock-icon">⌑</div>
       <h2>Accés a direcció</h2>
-      <p>Aquesta àrea és exclusiva per a l'equip responsable del centre. Introdueix la contrasenya per consultar els resultats.</p>
+      <p>Aquesta àrea és exclusiva per a l'equip responsable del centre. Introdueix la contrasenya per consultar els resultats i gestionar les activitats.</p>
 
       <form id="login-form">
         <div class="password-wrapper">
@@ -552,10 +689,10 @@
 
     <!-- CARREGANT -->
     <section id="loading-section" class="panel hidden">
-      <div class="loading-message">Carregant els resultats...</div>
+      <div class="loading-message">Carregant el panell...</div>
     </section>
 
-    <!-- RESULTATS -->
+    <!-- RESULTATS I GESTIÓ -->
     <section id="dashboard-section" class="hidden">
 
       <div class="dashboard-top">
@@ -621,13 +758,42 @@
           <h3>Activitats més sol·licitades</h3>
           <p class="section-description">
             Nombre de persones que han seleccionat cada activitat.
-            Els percentatges es calculen sobre les respostes afirmatives.
+            També es conserven les dades de les activitats desactivades.
           </p>
-
           <div id="activity-list" class="activity-list"></div>
         </article>
 
       </div>
+
+      <!-- GESTIÓ D'ACTIVITATS -->
+      <article class="section-card management-card">
+        <div class="management-heading">
+          <div>
+            <h3>Gestió d'activitats</h3>
+            <p>Afegeix activitats noves, modifica'n el nom o decideix quines vols mostrar a l'enquesta.</p>
+          </div>
+        </div>
+
+        <form id="add-activity-form" class="add-form">
+          <input
+            id="new-activity-name"
+            class="text-input"
+            type="text"
+            maxlength="60"
+            placeholder="Nom de la nova activitat..."
+            required
+          >
+          <button id="add-activity-button" class="add-button" type="submit">
+            + Afegir activitat
+          </button>
+        </form>
+
+        <div id="management-list" class="management-list">
+          <div class="empty-state">Carregant activitats...</div>
+        </div>
+
+        <div id="management-message" class="management-message" role="status"></div>
+      </article>
 
       <div class="footer">
         CEM Can Delfí · Informació d'ús intern
@@ -639,232 +805,486 @@
   <script src="config.js"></script>
 
   <script>
-    const SCRIPT_URL = window.APP_CONFIG.GOOGLE_SCRIPT_URL;
+    (() => {
+      "use strict";
 
-    const loginSection = document.getElementById("login-section");
-    const loadingSection = document.getElementById("loading-section");
-    const dashboardSection = document.getElementById("dashboard-section");
-    const loginForm = document.getElementById("login-form");
-    const passwordInput = document.getElementById("admin-password");
-    const loginButton = document.getElementById("login-button");
-    const loginError = document.getElementById("login-error");
-    const togglePassword = document.getElementById("toggle-password");
+      const SCRIPT_URL = window.APP_CONFIG.GOOGLE_SCRIPT_URL;
 
-    // Mostrar o ocultar la contrasenya.
-    togglePassword.addEventListener("click", () => {
-      const visible = passwordInput.type === "password";
+      const $ = id => document.getElementById(id);
 
-      passwordInput.type = visible ? "text" : "password";
-      togglePassword.textContent = visible ? "🙈" : "👁";
+      const loginSection = $("login-section");
+      const loadingSection = $("loading-section");
+      const dashboardSection = $("dashboard-section");
+      const loginForm = $("login-form");
+      const passwordInput = $("admin-password");
+      const loginButton = $("login-button");
+      const loginError = $("login-error");
+      const togglePassword = $("toggle-password");
 
-      togglePassword.setAttribute(
-        "aria-label",
-        visible ? "Ocultar contrasenya" : "Mostrar contrasenya"
-      );
+      let adminPassword = "";
+      let activities = [];
+      let editingId = null;
 
-      togglePassword.title = visible
-        ? "Ocultar contrasenya"
-        : "Mostrar contrasenya";
-    });
+      // Mostrar o ocultar la contrasenya.
+      togglePassword.addEventListener("click", () => {
+        const visible = passwordInput.type === "password";
 
-    function showSection(section) {
-      loginSection.classList.add("hidden");
-      loadingSection.classList.add("hidden");
-      dashboardSection.classList.add("hidden");
-      section.classList.remove("hidden");
-    }
+        passwordInput.type = visible ? "text" : "password";
+        togglePassword.textContent = visible ? "🙈" : "👁';
 
-    function jsonp(params) {
-      return new Promise((resolve, reject) => {
-        const callbackName =
-          "adminCallback_" + Math.random().toString(36).slice(2);
+        togglePassword.setAttribute(
+          "aria-label",
+          visible ? "Ocultar contrasenya" : "Mostrar contrasenya"
+        );
 
-        const script = document.createElement("script");
-        const query = new URLSearchParams({
-          ...params,
-          callback: callbackName
+        togglePassword.title = visible
+          ? "Ocultar contrasenya"
+          : "Mostrar contrasenya";
+      });
+
+      function showSection(section) {
+        loginSection.classList.add("hidden");
+        loadingSection.classList.add("hidden");
+        dashboardSection.classList.add("hidden");
+        section.classList.remove("hidden");
+      }
+
+      function jsonp(params) {
+        return new Promise((resolve, reject) => {
+          if (!SCRIPT_URL) {
+            reject(new Error("No s'ha configurat la connexió amb el servidor."));
+            return;
+          }
+
+          const callbackName =
+            "adminCallback_" + Math.random().toString(36).slice(2);
+
+          const script = document.createElement("script");
+          const query = new URLSearchParams({
+            ...params,
+            callback: callbackName
+          });
+
+          const timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error("La connexió ha tardat massa. Torna-ho a provar."));
+          }, 15000);
+
+          function cleanup() {
+            clearTimeout(timeout);
+            delete window[callbackName];
+            script.remove();
+          }
+
+          window[callbackName] = data => {
+            cleanup();
+            resolve(data);
+          };
+
+          script.onerror = () => {
+            cleanup();
+            reject(new Error("No s'ha pogut connectar amb el servidor."));
+          };
+
+          script.src = SCRIPT_URL + "?" + query.toString();
+          document.body.appendChild(script);
+        });
+      }
+
+      async function sha256(value) {
+        const encoded = new TextEncoder().encode(value);
+        const digest = await crypto.subtle.digest("SHA-256", encoded);
+
+        return Array.from(new Uint8Array(digest))
+          .map(byte => byte.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      // Cada petició administrativa utilitza un repte nou.
+      async function adminRequest(password, action, extra = {}) {
+        const challenge = await jsonp({
+          action: "adminChallenge"
         });
 
-        const timeout = setTimeout(() => {
-          cleanup();
-          reject(new Error("La connexió ha tardat massa. Torna-ho a provar."));
-        }, 15000);
-
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[callbackName];
-          script.remove();
+        if (!challenge || !challenge.ok || !challenge.nonce) {
+          throw new Error(
+            challenge && challenge.message
+              ? challenge.message
+              : "No s'ha pogut iniciar la verificació."
+          );
         }
 
-        window[callbackName] = data => {
-          cleanup();
-          resolve(data);
-        };
+        const proof = await sha256(password + ":" + challenge.nonce);
 
-        script.onerror = () => {
-          cleanup();
-          reject(new Error("No s'ha pogut connectar amb el servidor."));
-        };
+        const result = await jsonp({
+          ...extra,
+          action,
+          nonce: challenge.nonce,
+          proof
+        });
 
-        script.src = SCRIPT_URL + "?" + query.toString();
-        document.body.appendChild(script);
-      });
-    }
+        if (!result || !result.ok) {
+          throw new Error(
+            result && result.message
+              ? result.message
+              : "No s'ha pogut completar l'operació."
+          );
+        }
 
-    async function sha256(value) {
-      const encoded = new TextEncoder().encode(value);
-      const digest = await crypto.subtle.digest("SHA-256", encoded);
-
-      return Array.from(new Uint8Array(digest))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-    }
-
-    async function accessAdmin(password) {
-      const challenge = await jsonp({
-        action: "adminChallenge"
-      });
-
-      if (!challenge || !challenge.ok || !challenge.nonce) {
-        throw new Error("No s'ha pogut iniciar la verificació.");
+        return result;
       }
 
-      const proof = await sha256(password + ":" + challenge.nonce);
+      async function loadDashboard() {
+        const results = await adminRequest(adminPassword, "adminResults");
+        const activityData = await adminRequest(adminPassword, "adminActivities");
 
-      const result = await jsonp({
-        action: "adminResults",
-        nonce: challenge.nonce,
-        proof: proof
-      });
-
-      if (!result || !result.ok) {
-        throw new Error(
-          result && result.message
-            ? result.message
-            : "No s'ha pogut validar l'accés."
-        );
-      }
-
-      return result;
-    }
-
-    loginForm.addEventListener("submit", async event => {
-      event.preventDefault();
-
-      const password = passwordInput.value;
-
-      if (!password) return;
-
-      loginError.textContent = "";
-      loginButton.disabled = true;
-      loginButton.textContent = "Verificant...";
-      showSection(loadingSection);
-
-      try {
-        const results = await accessAdmin(password);
-        passwordInput.value = "";
         renderDashboard(results);
-        showSection(dashboardSection);
-
-      } catch (error) {
-        passwordInput.value = "";
-        loginError.textContent = error.message;
-        showSection(loginSection);
-        passwordInput.focus();
-
-      } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "Accedir al panell";
-      }
-    });
-
-    function renderDashboard(data) {
-      const total = Number(data.total) || 0;
-      const yes = Number(data.yes) || 0;
-      const no = Number(data.no) || 0;
-
-      const yesPercent = total > 0
-        ? Math.round(yes / total * 100)
-        : 0;
-
-      const noPercent = total > 0
-        ? Math.round(no / total * 100)
-        : 0;
-
-      document.getElementById("total-value").textContent = total;
-      document.getElementById("yes-value").textContent = yes;
-      document.getElementById("no-value").textContent = no;
-
-      document.getElementById("yes-note").textContent =
-        yesPercent + " % del total";
-
-      document.getElementById("no-note").textContent =
-        noPercent + " % del total";
-
-      document.getElementById("yes-percent").textContent =
-        yesPercent + " %";
-
-      document.getElementById("no-percent").textContent =
-        noPercent + " %";
-
-      document.getElementById("yes-bar").style.width =
-        yesPercent + "%";
-
-      document.getElementById("no-bar").style.width =
-        noPercent + "%";
-
-      renderActivities(data.activities || []);
-    }
-
-    function renderActivities(activities) {
-      const list = document.getElementById("activity-list");
-      list.replaceChildren();
-
-      if (!activities.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = "Encara no hi ha dades disponibles.";
-        list.appendChild(empty);
-        return;
+        activities = activityData.activities || [];
+        renderManagementList();
       }
 
-      const maxVotes = Math.max(
-        1,
-        ...activities.map(item => Number(item.votes) || 0)
-      );
+      loginForm.addEventListener("submit", async event => {
+        event.preventDefault();
 
-      activities.forEach(activity => {
-        const votes = Number(activity.votes) || 0;
+        const password = passwordInput.value;
+        if (!password) return;
 
-        const item = document.createElement("div");
-        item.className = "activity-item";
+        loginError.textContent = "";
+        loginButton.disabled = true;
+        loginButton.textContent = "Verificant...";
+        showSection(loadingSection);
 
-        const name = document.createElement("div");
-        name.className = "activity-name";
-        name.textContent = activity.name;
+        try {
+          // Primer comprovem la contrasenya.
+          const results = await adminRequest(password, "adminResults");
 
-        const track = document.createElement("div");
-        track.className = "activity-bar";
+          // Només la conservem en memòria durant aquesta sessió.
+          adminPassword = password;
 
-        const fill = document.createElement("div");
-        fill.className = "activity-fill";
-        fill.style.width = (votes / maxVotes * 100) + "%";
+          const activityData = await adminRequest(
+            adminPassword,
+            "adminActivities"
+          );
 
-        const count = document.createElement("div");
-        count.className = "activity-count";
-        count.textContent = votes;
+          renderDashboard(results);
+          activities = activityData.activities || [];
+          renderManagementList();
 
-        track.appendChild(fill);
-        item.append(name, track, count);
-        list.appendChild(item);
+          passwordInput.value = "";
+          showSection(dashboardSection);
+
+        } catch (error) {
+          adminPassword = "";
+          passwordInput.value = "";
+          loginError.textContent = error.message;
+          showSection(loginSection);
+          passwordInput.focus();
+
+        } finally {
+          loginButton.disabled = false;
+          loginButton.textContent = "Accedir al panell";
+        }
       });
-    }
 
-    document.getElementById("logout-button").addEventListener("click", () => {
-      showSection(loginSection);
-      passwordInput.value = "";
-      loginError.textContent = "";
-    });
+      function renderDashboard(data) {
+        const total = Number(data.total) || 0;
+        const yes = Number(data.yes) || 0;
+        const no = Number(data.no) || 0;
+
+        const yesPercent = total > 0
+          ? Math.round(yes / total * 100)
+          : 0;
+
+        const noPercent = total > 0
+          ? Math.round(no / total * 100)
+          : 0;
+
+        $("total-value").textContent = total;
+        $("yes-value").textContent = yes;
+        $("no-value").textContent = no;
+
+        $("yes-note").textContent = yesPercent + " % del total";
+        $("no-note").textContent = noPercent + " % del total";
+
+        $("yes-percent").textContent = yesPercent + " %";
+        $("no-percent").textContent = noPercent + " %";
+
+        $("yes-bar").style.width = yesPercent + "%";
+        $("no-bar").style.width = noPercent + "%";
+
+        renderResultsActivities(data.activities || []);
+      }
+
+      function renderResultsActivities(items) {
+        const list = $("activity-list");
+        list.replaceChildren();
+
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Encara no hi ha dades disponibles.";
+          list.appendChild(empty);
+          return;
+        }
+
+        const maxVotes = Math.max(
+          1,
+          ...items.map(item => Number(item.votes) || 0)
+        );
+
+        items.forEach(activity => {
+          const votes = Number(activity.votes) || 0;
+
+          const item = document.createElement("div");
+          item.className = "activity-item";
+
+          const name = document.createElement("div");
+          name.className = "activity-name";
+          name.textContent = activity.name;
+
+          const track = document.createElement("div");
+          track.className = "activity-bar";
+
+          const fill = document.createElement("div");
+          fill.className = "activity-fill";
+          fill.style.width = (votes / maxVotes * 100) + "%";
+
+          const count = document.createElement("div");
+          count.className = "activity-count";
+          count.textContent = votes;
+
+          track.appendChild(fill);
+          item.append(name, track, count);
+          list.appendChild(item);
+        });
+      }
+
+      function renderManagementList() {
+        const list = $("management-list");
+        list.replaceChildren();
+
+        if (!activities.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Encara no hi ha activitats configurades.";
+          list.appendChild(empty);
+          return;
+        }
+
+        const ordered = [...activities].sort(
+          (a, b) => (Number(a.order) || 999) - (Number(b.order) || 999)
+        );
+
+        ordered.forEach(activity => {
+          const item = document.createElement("div");
+          item.className = "manage-item";
+
+          const main = document.createElement("div");
+          main.className = "manage-item-main";
+
+          const name = document.createElement("div");
+          name.className = "manage-name";
+          name.textContent = activity.name;
+
+          const meta = document.createElement("div");
+          meta.className = "manage-meta";
+
+          const status = document.createElement("span");
+          status.className = "status " + (activity.active ? "active" : "inactive");
+          status.textContent = activity.active ? "ACTIVA" : "DESACTIVADA";
+
+          meta.appendChild(status);
+          main.append(name, meta);
+
+          const actions = document.createElement("div");
+          actions.className = "manage-actions";
+
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "small-button";
+          editButton.textContent = "Editar";
+          editButton.addEventListener("click", () => {
+            editingId = editingId === activity.id ? null : activity.id;
+            renderManagementList();
+          });
+
+          const toggleButton = document.createElement("button");
+          toggleButton.type = "button";
+          toggleButton.className = "small-button " +
+            (activity.active ? "" : "activate");
+          toggleButton.textContent = activity.active ? "Desactivar" : "Activar";
+          toggleButton.addEventListener("click", () => {
+            toggleActivity(activity);
+          });
+
+          actions.append(editButton, toggleButton);
+          item.append(main, actions);
+
+          if (editingId === activity.id) {
+            const editArea = document.createElement("form");
+            editArea.className = "edit-area";
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.maxLength = 60;
+            input.required = true;
+            input.className = "text-input";
+            input.value = activity.name;
+            input.setAttribute("aria-label", "Nom de l'activitat");
+
+            const save = document.createElement("button");
+            save.type = "submit";
+            save.className = "save-button";
+            save.textContent = "Desar";
+
+            const cancel = document.createElement("button");
+            cancel.type = "button";
+            cancel.className = "cancel-button";
+            cancel.textContent = "Cancel·lar";
+            cancel.addEventListener("click", () => {
+              editingId = null;
+              renderManagementList();
+            });
+
+            editArea.append(input, save, cancel);
+
+            editArea.addEventListener("submit", event => {
+              event.preventDefault();
+              updateActivity(activity, input.value);
+            });
+
+            main.appendChild(editArea);
+          }
+
+          list.appendChild(item);
+        });
+      }
+
+      function setManagementMessage(message, isError = false) {
+        const el = $("management-message");
+        el.textContent = message;
+        el.classList.toggle("error", isError);
+      }
+
+      async function refreshData() {
+        const results = await adminRequest(adminPassword, "adminResults");
+        const activityData = await adminRequest(adminPassword, "adminActivities");
+
+        renderDashboard(results);
+        activities = activityData.activities || [];
+        renderManagementList();
+      }
+
+      $("add-activity-form").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const input = $("new-activity-name");
+        const name = input.value.trim();
+
+        if (!name) return;
+
+        const button = $("add-activity-button");
+        button.disabled = true;
+        button.textContent = "Afegint...";
+        setManagementMessage("");
+
+        try {
+          await adminRequest(adminPassword, "adminSaveActivity", {
+            mode: "add",
+            name,
+            // Camp temporal per compatibilitat amb la versió actual del servidor.
+            icon: "weights"
+          });
+
+          input.value = "";
+          editingId = null;
+          await refreshData();
+          setManagementMessage("Activitat afegida correctament.");
+
+        } catch (error) {
+          setManagementMessage(error.message, true);
+
+        } finally {
+          button.disabled = false;
+          button.textContent = "+ Afegir activitat";
+        }
+      });
+
+      async function updateActivity(activity, newName) {
+        const name = newName.trim();
+
+        if (!name) {
+          setManagementMessage("Escriu un nom per a l'activitat.", true);
+          return;
+        }
+
+        if (name.length > 60) {
+          setManagementMessage("El nom no pot superar els 60 caràcters.", true);
+          return;
+        }
+
+        setManagementMessage("Desant els canvis...");
+
+        try {
+          await adminRequest(adminPassword, "adminSaveActivity", {
+            mode: "update",
+            id: activity.id,
+            name,
+            // Camp temporal per compatibilitat amb la versió actual del servidor.
+            icon: "weights"
+          });
+
+          editingId = null;
+          await refreshData();
+          setManagementMessage("Activitat actualitzada correctament.");
+
+        } catch (error) {
+          setManagementMessage(error.message, true);
+        }
+      }
+
+      async function toggleActivity(activity) {
+        const newState = !activity.active;
+
+        const confirmation = newState
+          ? `Vols tornar a activar «${activity.name}»?`
+          : `Vols desactivar «${activity.name}»? Deixarà d'aparèixer a l'enquesta, però es conservaran les dades històriques.`;
+
+        if (!window.confirm(confirmation)) return;
+
+        setManagementMessage("Actualitzant l'activitat...");
+
+        try {
+          await adminRequest(adminPassword, "adminSaveActivity", {
+            mode: "toggle",
+            id: activity.id,
+            active: String(newState)
+          });
+
+          await refreshData();
+
+          setManagementMessage(
+            newState
+              ? "Activitat activada correctament."
+              : "Activitat desactivada. Les dades històriques es conserven."
+          );
+
+        } catch (error) {
+          setManagementMessage(error.message, true);
+        }
+      }
+
+      $("logout-button").addEventListener("click", () => {
+        adminPassword = "";
+        activities = [];
+        editingId = null;
+        passwordInput.value = "";
+        loginError.textContent = "";
+        setManagementMessage("");
+        showSection(loginSection);
+      });
+
+    })();
   </script>
 </body>
 </html>
