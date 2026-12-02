@@ -95,6 +95,8 @@
     .small-button{padding:8px 11px;border:0;border-radius:9px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:750;cursor:pointer;box-shadow:3px 3px 6px var(--shadow-dark),-3px -3px 6px var(--shadow-light)}
     .small-button:hover{color:var(--red-dark)}
     .small-button.activate{color:var(--green)}
+    .small-button.delete{color:var(--red-dark)}
+    .small-button.delete:hover{background:#f8e5e7}
     .small-button:disabled{opacity:.5;cursor:wait}
     .edit-area{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:12px}
     .edit-area .text-input{min-width:0;padding:10px 12px;font-size:12px}
@@ -220,7 +222,7 @@
 
       <article class="section-card">
         <h3>Activitats més sol·licitades</h3>
-        <p class="section-description">Nombre de persones que han seleccionat cada activitat. També es conserven les dades de les activitats desactivades.</p>
+        <p class="section-description">Nombre de persones que han seleccionat cada activitat. Les dades històriques de les activitats desactivades es conserven.</p>
         <div id="activity-list" class="activity-list"></div>
       </article>
     </div>
@@ -229,7 +231,7 @@
       <div class="management-heading">
         <div>
           <h3>Gestió d'activitats</h3>
-          <p>Afegeix activitats noves, modifica'n el nom o decideix quines vols mostrar a l'enquesta.</p>
+          <p>Afegeix activitats noves, modifica'n el nom, activa-les, desactiva-les o elimina-les definitivament de les llistes visibles. Els vots històrics es conservaran.</p>
         </div>
       </div>
 
@@ -269,7 +271,7 @@
   let activities = [];
   let editingId = null;
   let messageTimer = null;
-    let refreshTimer = null;
+  let refreshTimer = null;
   let isRefreshing = false;
 
   function updateRefreshStatus(message) {
@@ -321,10 +323,10 @@
     }
   }
 
-    $("refresh-button").addEventListener("click", () => {
+  $("refresh-button").addEventListener("click", () => {
     refreshDashboard(true);
   });
-  
+
   togglePassword.addEventListener("click", () => {
     const visible = passwordInput.type === "password";
     passwordInput.type = visible ? "text" : "password";
@@ -574,7 +576,13 @@
       toggleButton.textContent = activity.active ? "Desactivar" : "Activar";
       toggleButton.addEventListener("click",() => toggleActivity(activity,item,toggleButton));
 
-      actions.append(editButton,toggleButton);
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "small-button delete";
+      deleteButton.textContent = "Eliminar";
+      deleteButton.addEventListener("click",() => deleteActivity(activity,item,deleteButton));
+
+      actions.append(editButton,toggleButton,deleteButton);
       item.append(main,actions);
 
       if (editingId === activity.id) {
@@ -616,7 +624,7 @@
     });
   }
 
-    async function refreshData() {
+  async function refreshData() {
     const results = await adminRequest(adminPassword,"adminResults");
     const activityData = await adminRequest(adminPassword,"adminActivities");
     renderDashboard(results);
@@ -626,6 +634,7 @@
       renderManagementList();
     }
   }
+
   $("add-activity-form").addEventListener("submit",async event => {
     event.preventDefault();
     const input = $("new-activity-name");
@@ -640,7 +649,6 @@
     try {
       await adminRequest(adminPassword,"adminSaveActivity",{
         mode:"add",name,
-        // Camp temporal de compatibilitat amb el servidor actual.
         icon:"weights"
       });
       input.value = "";
@@ -675,14 +683,12 @@
     try {
       await adminRequest(adminPassword,"adminSaveActivity",{
         mode:"update",id:activity.id,name,
-        // Camp temporal de compatibilitat amb el servidor actual.
         icon:"weights"
       });
 
       setItemFeedback(item,"✓ Canvis desats correctament.","success");
       setManagementMessage("✓ Activitat actualitzada correctament.","success");
 
-      // Donem temps perquè l'usuari vegi la confirmació abans de refrescar.
       await new Promise(resolve => setTimeout(resolve,700));
       editingId = null;
       await refreshData();
@@ -730,6 +736,53 @@
       button.textContent = activity.active ? "Desactivar" : "Activar";
       setItemFeedback(item,"No s'ha pogut actualitzar: " + error.message,"error");
       setManagementMessage("No s'ha pogut actualitzar l'activitat.","error");
+    }
+  }
+
+  async function deleteActivity(activity,item,button) {
+    const confirmation = window.confirm(
+      `Vols eliminar definitivament «${activity.name}» de les llistes visibles?\n\n` +
+      "L'activitat desapareixerà de l'enquesta, de la gestió i del rànquing.\n\n" +
+      "Els vots històrics es conservaran al full de càlcul.\n\n" +
+      "Aquesta acció no es podrà desfer des del panell."
+    );
+
+    if (!confirmation) return;
+
+    button.disabled = true;
+    button.textContent = "Eliminant...";
+    setItemFeedback(item,"Eliminant l'activitat...");
+    setManagementMessage("Eliminant l'activitat...","pending");
+
+    try {
+      await adminRequest(adminPassword,"adminSaveActivity",{
+        mode:"delete",
+        id:activity.id
+      });
+
+      if (editingId === activity.id) {
+        editingId = null;
+      }
+
+      await refreshData();
+
+      setManagementMessage(
+        "✓ Activitat eliminada. Els vots històrics s'han conservat.",
+        "success"
+      );
+
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Eliminar";
+      setItemFeedback(
+        item,
+        "No s'ha pogut eliminar: " + error.message,
+        "error"
+      );
+      setManagementMessage(
+        "No s'ha pogut eliminar l'activitat.",
+        "error"
+      );
     }
   }
 
