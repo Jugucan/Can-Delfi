@@ -12,20 +12,9 @@
 
   let memberHash = "";
   let selectedActivities = new Set();
+  let availableActivities = [];
   let lastSubmission = null;
   let previousVote = null;
-
-  const icons = {
-    weights: '<svg viewBox="0 0 40 40"><path d="M5 15v10M10 11v18M15 16v8M25 16v8M30 11v18M35 15v10M15 20h10"/></svg>',
-    combat: '<svg viewBox="0 0 40 40"><circle cx="23" cy="8" r="3"/><path d="M21 12l-5 8 7 4 4-7M16 20l-7 2M23 24l-4 9M24 24l8 7M27 17l7-5"/></svg>',
-    yoga: '<svg viewBox="0 0 40 40"><circle cx="20" cy="7" r="3"/><path d="M20 11v9M20 15l-9-5M20 15l9-5M20 20c-7 0-11 5-11 11M20 20c7 0 11 5 11 11M9 31h22M13 26l-4 5M27 26l4 5"/></svg>',
-    bike: '<svg viewBox="0 0 40 40"><circle cx="10" cy="27" r="7"/><circle cx="30" cy="27" r="7"/><path d="M10 27l8-13 7 13H10l8-13h8M23 10h5M17 11h3"/></svg>',
-    dance: '<svg viewBox="0 0 40 40"><circle cx="21" cy="6" r="3"/><path d="M20 10l-4 9 8 5 4-8M17 17l-9-5M24 24l-3 10M24 24l9 7M27 16l7-5"/></svg>',
-    pilates: '<svg viewBox="0 0 40 40"><circle cx="27" cy="8" r="3"/><path d="M25 12l-7 7-8 1M18 19l7 5 7 8M18 19l-7 11M10 31h22"/></svg>',
-    stretch: '<svg viewBox="0 0 40 40"><circle cx="20" cy="7" r="3"/><path d="M19 11l-3 9 7 5M17 16l-8-7M17 16l9-7M23 25l-8 9M23 25l9 9"/></svg>',
-    core: '<svg viewBox="0 0 40 40"><circle cx="20" cy="7" r="3"/><path d="M20 11v11M20 15l-8 5M20 15l8 5M20 22l-7 11M20 22l7 11M12 20h16"/></svg>',
-    kettlebell: '<svg viewBox="0 0 40 40"><path d="M14 16v-3a6 6 0 0112 0v3"/><path d="M12 16h16l3 13a4 4 0 01-4 5H13a4 4 0 01-4-5z"/></svg>'
-  };
 
   function showScreen(id, step = 1) {
     screens.forEach(s => {
@@ -79,7 +68,7 @@
     const grid = $("activity-grid");
     grid.innerHTML = "";
 
-    (cfg.ACTIVITIES || []).forEach(activity => {
+    availableActivities.forEach(activity => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "activity-card";
@@ -94,7 +83,6 @@
 
       button.innerHTML = `
         <span class="selected-tick">✓</span>
-        <span class="activity-icon">${icons[activity.icon] || icons.weights}</span>
         <span class="activity-name"></span>
       `;
 
@@ -175,6 +163,31 @@
     });
   }
 
+  async function loadActivities() {
+    const result = await jsonp({
+      action: "activities"
+    });
+
+    if (!result || !result.ok || !Array.isArray(result.activities)) {
+      throw new Error(
+        (result && result.message) ||
+        "No hem pogut carregar les activitats."
+      );
+    }
+
+    availableActivities = result.activities.filter(activity =>
+      activity &&
+      typeof activity.id === "string" &&
+      typeof activity.name === "string" &&
+      activity.id.trim() &&
+      activity.name.trim()
+    );
+
+    if (availableActivities.length === 0) {
+      throw new Error("En aquests moments no hi ha activitats disponibles.");
+    }
+  }
+
   async function startSurvey(event) {
     event.preventDefault();
 
@@ -200,6 +213,9 @@
 
     try {
       memberHash = await sha256(email);
+
+      // Carreguem les activitats actives des de Google Sheets.
+      await loadActivities();
 
       // Comprovem si aquesta persona ja havia participat.
       const result = await jsonp({
@@ -294,9 +310,13 @@
   $("member-form").addEventListener("submit", startSurvey);
 
   $("answer-yes").addEventListener("click", () => {
-    // Si ja havia votat que sí, recuperem les activitats seleccionades.
+    // Recuperem només les activitats que continuen actives.
     if (previousVote && previousVote.answer === "yes") {
-      selectedActivities = new Set(previousVote.activities);
+      const activeIds = new Set(availableActivities.map(activity => activity.id));
+
+      selectedActivities = new Set(
+        previousVote.activities.filter(id => activeIds.has(id))
+      );
     } else {
       selectedActivities.clear();
     }
@@ -334,6 +354,4 @@
         : []
     );
   });
-
-  renderActivities();
 })();
