@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ca">
 <head>
@@ -16,82 +17,181 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="Can Delfí inici">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="brand-copy"><strong>CAN DELFÍ</strong><small>Centre Esportiu Municipal</small></span>
+        <span class="brand-copy">
+          <strong>CAN DELFÍ</strong>
+          <small>Centre Esportiu Municipal</small>
+        </span>
       </a>
       <span class="topbar-tag">LA TEVA OPINIÓ COMPTA</span>
     </header>
 
     <section class="progress-wrap" aria-label="Progrés de l'enquesta">
-      <div class="progress-meta"><span id="step-label">PAS 1 DE 2</span><span id="progress-value">50%</span></div>
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-meta">
+        <span id="step-label">PAS 1 DE 2</span>
+        <span id="progress-value">50%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
     </section>
 
     <section class="screen active" id="screen-id">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> NOU HORARI · GENER 2027</div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        NOU HORARI · GENER 2027
+      </div>
+
       <h1>El gimnàs obre abans.<br><em>I tu?</em></h1>
-      <p class="lead">Estem valorant obrir a les <strong>7:00 h</strong>. Ens agradaria saber si vindries a entrenar en aquest nou horari.</p>
+
+      <p class="lead">
+        Estem valorant obrir a les <strong>7:00 h</strong>.
+        Ens agradaria saber si vindries a entrenar en aquest nou horari.
+      </p>
 
       <div class="feature-card soft-card">
         <div class="feature-icon">07</div>
-        <div><strong>Comencem el dia abans?</strong><span>Enquesta ràpida · menys d'un minut</span></div>
+        <div>
+          <strong>Comencem el dia abans?</strong>
+          <span>Enquesta ràpida · menys d'un minut</span>
+        </div>
       </div>
 
       <form id="member-form" novalidate>
-        <label class="field-label" for="member-id">El teu número de soci</label>
+        <label class="field-label" for="member-id">
+          El teu correu electrònic
+        </label>
+
         <div class="input-wrap">
-          <span class="input-symbol" aria-hidden="true">#</span>
-          <input id="member-id" name="member-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Introdueix el número de soci" maxlength="32" required>
+          <span class="input-symbol" aria-hidden="true">@</span>
+          <input
+            id="member-id"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Introdueix el teu correu electrònic"
+            maxlength="254"
+            required
+          >
         </div>
-        <p class="field-hint">L'utilitzarem només per comprovar que cada soci voti una vegada.</p>
-        <button class="primary-button" type="submit">COMENÇAR <span aria-hidden="true">→</span></button>
+
+        <p class="field-hint">
+          El farem servir per identificar la teva resposta.
+          Si ja has participat, podràs consultar-la i modificar-la.
+        </p>
+
+        <button class="primary-button" type="submit">
+          COMENÇAR <span aria-hidden="true">→</span>
+        </button>
+
         <p class="form-error" id="id-error" role="alert"></p>
       </form>
     </section>
 
     <section class="screen" id="screen-interest" hidden>
       <div class="step-kicker">UNA PREGUNTA RÀPIDA</div>
+
       <h1>Vindries a entrenar<br>a les <em>7:00 h?</em></h1>
-      <p class="lead">Si avancem l'obertura del centre, t'hi veuries?</p>
+
+      <p class="lead">
+        Si avancem l'obertura del centre, t'hi veuries?
+      </p>
+
       <div class="choice-stack">
         <button class="choice-card choice-yes" id="answer-yes" type="button">
-          <span class="choice-icon">✓</span><span><strong>Sí, hi vindria!</strong><small>M'interessa aquest horari</small></span><span class="choice-arrow">›</span>
+          <span class="choice-icon">✓</span>
+          <span>
+            <strong>Sí, hi vindria!</strong>
+            <small>M'interessa aquest horari</small>
+          </span>
+          <span class="choice-arrow">›</span>
         </button>
+
         <button class="choice-card" id="answer-no" type="button">
-          <span class="choice-icon muted">×</span><span><strong>No, no m'interessa</strong><small>No crec que el fes servir</small></span><span class="choice-arrow">›</span>
+          <span class="choice-icon muted">×</span>
+          <span>
+            <strong>No, no m'interessa</strong>
+            <small>No crec que el fes servir</small>
+          </span>
+          <span class="choice-arrow">›</span>
         </button>
       </div>
-      <button class="text-button back-button" data-back="screen-id" type="button">← Tornar enrere</button>
+
+      <button class="text-button back-button" data-back="screen-id" type="button">
+        ← Tornar enrere
+      </button>
     </section>
 
     <section class="screen" id="screen-activities" hidden>
       <div class="step-kicker">JA QUEDA MENYS</div>
+
       <h1>Quines activitats<br>t'<em>interessarien?</em></h1>
-      <p class="lead">Pots seleccionar totes les que t'agradaria trobar a primera hora.</p>
+
+      <p class="lead">
+        Pots seleccionar totes les que t'agradaria trobar a primera hora.
+      </p>
+
       <div class="activity-grid" id="activity-grid"></div>
-      <p class="selection-hint" id="selection-hint">Selecciona com a mínim una activitat.</p>
-      <button class="primary-button" id="submit-vote" type="button" disabled>ENVIAR LA MEVA SELECCIÓ <span aria-hidden="true">→</span></button>
-      <button class="text-button back-button" data-back="screen-interest" type="button">← Tornar enrere</button>
+
+      <p class="selection-hint" id="selection-hint">
+        Selecciona com a mínim una activitat.
+      </p>
+
+      <button class="primary-button" id="submit-vote" type="button" disabled>
+        ENVIAR LA MEVA SELECCIÓ <span aria-hidden="true">→</span>
+      </button>
+
+      <button class="text-button back-button" data-back="screen-interest" type="button">
+        ← Tornar enrere
+      </button>
     </section>
 
     <section class="screen finish-screen" id="screen-thanks" hidden>
       <div class="success-orb"><span>✓</span></div>
+
       <div class="eyebrow centered">RESPOSTA REGISTRADA</div>
-      <h1 id="thanks-title">Moltes gràcies<br>per participar!</h1>
-      <p class="lead centered" id="thanks-copy">La teva opinió ens ajuda a millorar.</p>
-      <div class="finish-line"><span></span><b>☺</b><span></span></div>
+
+      <h1 id="thanks-title">
+        Moltes gràcies<br>per participar!
+      </h1>
+
+      <p class="lead centered" id="thanks-copy">
+        La teva opinió ens ajuda a millorar.
+      </p>
+
+      <div class="finish-line">
+        <span></span><b>☺</b><span></span>
+      </div>
+
       <p class="small-note">CEM Can Delfí · Espai d'Aigua i Salut</p>
     </section>
 
     <section class="screen finish-screen" id="screen-error" hidden>
       <div class="success-orb error-orb"><span>!</span></div>
+
       <h1>No hem pogut<br><em>registrar la resposta</em></h1>
-      <p class="lead centered" id="fatal-message">Hi ha hagut un problema de connexió. Torna-ho a provar d'aquí a un moment.</p>
-      <button class="primary-button" id="retry-button" type="button">TORNAR-HO A PROVAR</button>
+
+      <p class="lead centered" id="fatal-message">
+        Hi ha hagut un problema de connexió.
+        Torna-ho a provar d'aquí a un moment.
+      </p>
+
+      <button class="primary-button" id="retry-button" type="button">
+        TORNAR-HO A PROVAR
+      </button>
     </section>
 
-    <footer class="footer"><span>CEM CAN DELFÍ</span><span>·</span><span>GRÀCIES PER AJUDAR-NOS A MILLORAR</span></footer>
+    <footer class="footer">
+      <span>CEM CAN DELFÍ</span>
+      <span>·</span>
+      <span>GRÀCIES PER AJUDAR-NOS A MILLORAR</span>
+    </footer>
   </main>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
