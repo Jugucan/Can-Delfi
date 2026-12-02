@@ -161,9 +161,14 @@
       line-height: 1.6;
     }
 
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
     .password-input {
       width: 100%;
-      padding: 15px 16px;
+      padding: 15px 50px 15px 16px;
       border: 0;
       outline: none;
       border-radius: 13px;
@@ -176,6 +181,27 @@
     .password-input:focus {
       outline: 2px solid #e8a0a6;
       outline-offset: 2px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 13px;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 19px;
+    }
+
+    .password-toggle:hover {
+      background: rgba(0, 0, 0, .05);
     }
 
     .primary-button {
@@ -498,14 +524,24 @@
       <p>Aquesta àrea és exclusiva per a l'equip responsable del centre. Introdueix la contrasenya per consultar els resultats.</p>
 
       <form id="login-form">
-        <input
-          id="admin-password"
-          class="password-input"
-          type="password"
-          placeholder="Contrasenya d'accés"
-          autocomplete="current-password"
-          required
-        >
+        <div class="password-wrapper">
+          <input
+            id="admin-password"
+            class="password-input"
+            type="password"
+            placeholder="Contrasenya d'accés"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            id="toggle-password"
+            class="password-toggle"
+            type="button"
+            aria-label="Mostrar contrasenya"
+            title="Mostrar contrasenya"
+          >👁</button>
+        </div>
+
         <button id="login-button" class="primary-button" type="submit">
           Accedir al panell
         </button>
@@ -612,6 +648,24 @@
     const passwordInput = document.getElementById("admin-password");
     const loginButton = document.getElementById("login-button");
     const loginError = document.getElementById("login-error");
+    const togglePassword = document.getElementById("toggle-password");
+
+    // Mostrar o ocultar la contrasenya.
+    togglePassword.addEventListener("click", () => {
+      const visible = passwordInput.type === "password";
+
+      passwordInput.type = visible ? "text" : "password";
+      togglePassword.textContent = visible ? "🙈" : "👁";
+
+      togglePassword.setAttribute(
+        "aria-label",
+        visible ? "Ocultar contrasenya" : "Mostrar contrasenya"
+      );
+
+      togglePassword.title = visible
+        ? "Ocultar contrasenya"
+        : "Mostrar contrasenya";
+    });
 
     function showSection(section) {
       loginSection.classList.add("hidden");
