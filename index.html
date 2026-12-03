@@ -14,6 +14,7 @@
 </head>
 <body>
   <main class="app-shell">
+
     <header class="topbar">
       <a class="brand" href="#" aria-label="Can Delfí inici">
         <span class="brand-mark" aria-hidden="true">
@@ -42,28 +43,22 @@
       </div>
     </section>
 
+    <!-- PANTALLA 1 · IDENTIFICACIÓ -->
     <section class="screen active" id="screen-id">
+
       <div class="eyebrow">
         <span class="eyebrow-dot"></span>
-        NOU HORARI · GENER 2027
+        IDENTIFICACIÓ
       </div>
 
-      <h1>El gimnàs obre abans.<br><em>I tu?</em></h1>
+      <h1>Comencem?</h1>
 
       <p class="lead">
-        Estem valorant obrir a les <strong>7:00 h</strong>.
-        Ens agradaria saber si vindries a entrenar en aquest nou horari.
+        Introdueix el teu correu electrònic per continuar amb l'enquesta.
       </p>
 
-      <div class="feature-card soft-card">
-        <div class="feature-icon">07</div>
-        <div>
-          <strong>Comencem el dia abans?</strong>
-          <span>Enquesta ràpida · menys d'un minut</span>
-        </div>
-      </div>
-
       <form id="member-form" novalidate>
+
         <label class="field-label" for="member-id">
           El teu correu electrònic
         </label>
@@ -94,10 +89,13 @@
         </button>
 
         <p class="form-error" id="id-error" role="alert"></p>
+
       </form>
     </section>
 
+    <!-- PANTALLA 2 · PREGUNTA SOBRE L'HORARI -->
     <section class="screen" id="screen-interest" hidden>
+
       <div class="step-kicker">UNA PREGUNTA RÀPIDA</div>
 
       <h1>Vindries a entrenar<br>a les <em>7:00 h?</em></h1>
@@ -107,6 +105,7 @@
       </p>
 
       <div class="choice-stack">
+
         <button class="choice-card choice-yes" id="answer-yes" type="button">
           <span class="choice-icon">✓</span>
           <span>
@@ -124,14 +123,18 @@
           </span>
           <span class="choice-arrow">›</span>
         </button>
+
       </div>
 
       <button class="text-button back-button" data-back="screen-id" type="button">
         ← Tornar enrere
       </button>
+
     </section>
 
+    <!-- PANTALLA 3 · SELECCIÓ D'ACTIVITATS -->
     <section class="screen" id="screen-activities" hidden>
+
       <div class="step-kicker">JA QUEDA MENYS</div>
 
       <h1>Quines activitats<br>t'<em>interessarien?</em></h1>
@@ -153,9 +156,12 @@
       <button class="text-button back-button" data-back="screen-interest" type="button">
         ← Tornar enrere
       </button>
+
     </section>
 
+    <!-- PANTALLA 4 · RESPOSTA REGISTRADA -->
     <section class="screen finish-screen" id="screen-thanks" hidden>
+
       <div class="success-orb"><span>✓</span></div>
 
       <div class="eyebrow centered">RESPOSTA REGISTRADA</div>
@@ -173,9 +179,12 @@
       </div>
 
       <p class="small-note">CEM Can Delfí · Espai d'Aigua i Salut</p>
+
     </section>
 
+    <!-- PANTALLA 5 · ERROR -->
     <section class="screen finish-screen" id="screen-error" hidden>
+
       <div class="success-orb error-orb"><span>!</span></div>
 
       <h1>No hem pogut<br><em>registrar la resposta</em></h1>
@@ -188,6 +197,7 @@
       <button class="primary-button" id="retry-button" type="button">
         TORNAR-HO A PROVAR
       </button>
+
     </section>
 
     <footer class="footer">
@@ -195,6 +205,7 @@
       <span>·</span>
       <span>GRÀCIES PER AJUDAR-NOS A MILLORAR</span>
     </footer>
+
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
