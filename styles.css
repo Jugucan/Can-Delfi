@@ -98,10 +98,9 @@ h1#thanks-title{font-size:clamp(34px,7vw,43px)}
 #screen-id .top-card>*{grid-area:1/1}
 #screen-id .top-photo{display:block;width:100%;height:auto;aspect-ratio:1.09;object-fit:cover;object-position:72% 20%;filter:grayscale(1);border-radius:24px 24px 0 0;background:#d9dce2}
 #screen-id .top-tab{position:relative;isolation:isolate;align-self:end;justify-self:start;width:var(--tab);margin-bottom:calc(var(--drop) * -1);padding:22px 12px 4px 24px;background:none;border-radius:0}
-#screen-id .top-tab::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:calc(100% + var(--rest));height:calc(100% - var(--drop) + 1px);background:var(--panel);-webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20300%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%20300%20V70%20Q0%200%2070%200%20H590%20C700%200%20650%20238%20865%20238%20H925%20C973%20238%201000%20261%201000%20300%20Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
-
-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20300%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%20300%20V70%20Q0%200%2070%200%20H590%20C700%200%20650%20238%20865%20238%20H925%20C973%20238%201000%20261%201000%20300%20Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
-
+#screen-id .top-tab::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:calc(100% + var(--rest));height:calc(100% - var(--drop) + 1px);background:var(--panel);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20300%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%20300%20V70%20Q0%200%2070%200%20H590%20C700%200%20650%20238%20865%20238%20H925%20C973%20238%201000%20261%201000%20300%20Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
+mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20300%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%20300%20V70%20Q0%200%2070%200%20H590%20C700%200%20650%20238%20865%20238%20H925%20C973%20238%201000%20261%201000%20300%20Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
+}
 #screen-id .top-tab::after{content:"";position:absolute;z-index:-1;left:0;top:calc(100% - var(--drop));width:calc(100% + var(--rest));height:calc(var(--drop) + 1px);background:var(--panel)}
 #screen-id .top-tab .eyebrow{letter-spacing:0;white-space:nowrap}
 #screen-id .top-tab h1{margin:0 0 6px;font-size:40px;white-space:nowrap}
