@@ -92,6 +92,7 @@ h1#thanks-title{font-size:clamp(34px,7vw,43px)}
 @media(min-width:700px){.app-shell{padding-top:28px}.screen:not(#screen-id){padding:0 18px}}
 @media(max-width:390px){.app-shell{width:min(100% - 22px,460px);padding-top:17px}.topbar{margin-bottom:20px}.topbar-tag{font-size:8px}.welcome-photo{height:190px}.welcome-panel{padding:23px 19px 20px}h1{font-size:40px}.welcome-intro{font-size:15px}.feature-card{padding:10px}.feature-icon{width:60px;height:60px;font-size:33px}.activity-grid{gap:8px}.activity-name{font-size:10px}}
 .welcome-panel .feature-card{background:#eef0f5;border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:12px 16px 12px 12px;box-shadow:6px 6px 14px #d3d6de,-6px -6px 14px #fff} .feature-icon svg{width:32px;height:32px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* ===== Pantalla 1 · efecte carpeta ===== */
 #screen-id{--drop:80px;--tab:66%;--rest:51.515%;--panel:#f5f6fa;--title-grey:#555b6b;--feature-bg:#eceef4;--feature-light:#fff;--feature-shade:#cdd0db}
 #screen-id .top-card{display:grid;position:relative;z-index:1}
