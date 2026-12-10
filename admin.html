@@ -301,6 +301,81 @@
       .edit-area{grid-template-columns:1fr 1fr}
       .edit-area .text-input{grid-column:1/-1}
     }
+  
+/* ===== Retocs puntuals de l'administrador original ===== */
+/* 1. Hora d'actualització i botons alineats. */
+.dashboard-top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+}
+.dashboard-top > div:last-child{
+  display:grid!important;
+  grid-template-columns:auto auto;
+  align-items:center!important;
+  gap:8px 10px!important;
+}
+.dashboard-top > div:last-child > div{
+  display:contents;
+}
+#refresh-status{
+  grid-column:1 / -1;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+#refresh-button,
+#logout-button{
+  min-height:40px;
+  margin-top:0!important;
+  white-space:nowrap;
+}
+
+/* 2. Franges superiors: negre per al total, verd per al sí i vermell per al no. */
+.metrics{
+  --summary-total:oklch(0 0 0);
+}
+.metric{
+  position:relative;
+  overflow:hidden;
+}
+.metric::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:5px;
+  background:var(--summary-total);
+  pointer-events:none;
+}
+.metric.yes::before{background:var(--green)}
+.metric.no::before{background:var(--red)}
+
+/* 3. Sense el marc addicional que envoltava el camp i el botó. */
+/* Es conserva el camp on escriure el nom i tots els seus atributs. */
+.add-form{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+
+@media(max-width:700px){
+  .dashboard-top{
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+  }
+  .dashboard-top > div:last-child{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+  }
+  #refresh-status{text-align:left}
+  #refresh-button,
+  #logout-button{
+    width:100%;
+    padding-inline:10px;
+  }
+}
+
   </style>
 </head>
 
